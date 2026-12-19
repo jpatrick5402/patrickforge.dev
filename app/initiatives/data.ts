@@ -45,17 +45,17 @@ export const initiatives: Initiative[] = [
 		],
 	},
 	{
-		slug: "atlas",
+		slug: "ember",
 		number: "03",
-		title: "Atlas",
+		title: "Ember",
 		summary:
 			"A personal AI assistant you actually own — a self-extending harness that runs the model you choose, remembers what matters, and keeps your credentials out of the model's reach.",
 		tags: ["AI harness", "Own your stack"],
-		status: "Exploring",
+		status: "In development",
 		body: [
 			"Most AI assistants are rented. Your memory, your tools, and your credentials live inside someone else's platform, on their terms, and the assistant you rely on can change or disappear when their pricing or priorities do.",
-			"Atlas is the opposite bet: a harness you own, wrapped around the model you choose. One declarative config describes the model, tools, permissions, memory, and skills, so the whole assistant can be replicated with a clone and a config file. It can extend itself with new tools and skills as it learns how you work, scheduling is built in from the start, and credentials live in an encrypted vault the harness can use without the model ever reading the secrets.",
-			"We're early — the design and skeleton are in place, and the first working chat loop is next. Atlas is the working name while it grows; we'll share progress in Field Notes as it takes shape.",
+			"Ember is the opposite bet: a harness you own, wrapped around the model you choose. One declarative config describes the model, tools, permissions, memory, and skills, so the whole assistant can be replicated with a clone and a config file. It can extend itself with new tools and skills as it learns how you work, scheduling is built in from the start, and credentials live in an encrypted vault the harness can use without the model ever reading the secrets.",
+			"Ember is live and building on itself: it branches, edits, tests, and commits its own code under owner approval. The repo is public at github.com/jpatrick5402/ember; we'll share progress in Field Notes as it grows.",
 		],
 	},
 ];
