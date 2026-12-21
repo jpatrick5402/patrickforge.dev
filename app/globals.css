@@ -2689,6 +2689,25 @@ h2 em {
 .forge-loop-node-succeed text {
 	fill: var(--coral);
 }
+.forge-loop-path-deferred {
+	stroke: var(--muted-strong);
+	stroke-dasharray: 2 8;
+}
+.forge-loop-node-deferred circle {
+	fill: none;
+	stroke: var(--muted-strong);
+	stroke-width: 2.5;
+}
+.forge-loop-node-deferred text {
+	fill: var(--muted-strong);
+}
+.forge-loop-node .forge-loop-node-sub {
+	fill: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 16px;
+	font-weight: 400;
+	letter-spacing: 0.04em;
+}
 .forge-loop-caption {
 	fill: var(--muted-faint);
 	font-family: var(--mono);
