@@ -358,24 +358,32 @@ export default function Home() {
 				</Reveal>
 			</section>
 			<section
-				className={`forge-loop section-wrap${highlightedId === "forge-loop" ? " is-highlighted" : ""}`}
+				className={`forge-loop${highlightedId === "forge-loop" ? " is-highlighted" : ""}`}
 				id="forge-loop"
 			>
-				<Reveal className="forge-loop-copy">
-					<div className="section-label">[ 03 / How we work ]</div>
-					<h2>The Forge Loop</h2>
-					<p>
-						Every project starts as an idea. Then it goes around the
-						loop: build something real, learn from what happens, and
-						build again — sharper each time around.
-					</p>
-					<p>
-						We stay in the loop until the work earns its way out:
-						useful, sturdy, and ready for the people it was made for.
-						And if an idea is deferred instead, nothing is wasted —
-						the knowledge is banked for whatever comes next.
-					</p>
-				</Reveal>
+				<div className="forge-loop-head">
+					<Reveal className="forge-loop-copy">
+						<div className="section-label">[ 03 / How we work ]</div>
+						<h2>
+							The Forge <em>Loop</em>
+						</h2>
+					</Reveal>
+					<Reveal className="forge-loop-lede" delay={0.12}>
+						<p>
+							Every project starts as an idea. Then it goes around
+							the loop: <strong>build</strong> something real,{" "}
+							<strong>learn</strong> from what happens, and build
+							again — sharper each time around.
+						</p>
+						<p>
+							We stay in the loop until the work earns its way out:
+							useful, sturdy, and ready for the people it was made
+							for. And if an idea is deferred instead, nothing is
+							wasted — the knowledge is banked for whatever comes
+							next.
+						</p>
+					</Reveal>
+				</div>
 				<Reveal className="forge-loop-visual" delay={0.12}>
 					<ForgeLoop />
 				</Reveal>
