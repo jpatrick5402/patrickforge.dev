@@ -2595,3 +2595,118 @@ h2 em {
 .product-body .field-note-figure + p {
 	margin-top: 20px;
 }
+
+/* ---- The Forge Loop ---- */
+#forge-loop {
+	scroll-margin-top: calc(var(--anchor-section-top-offset) - 90px);
+}
+.forge-loop {
+	border-top: 1px solid var(--line);
+	display: grid;
+	gap: 6%;
+	grid-template-columns: 1fr 1.6fr;
+	align-items: center;
+	padding: 90px 0;
+}
+.forge-loop-copy h2 {
+	font-size: clamp(38px, 4.5vw, 60px);
+	letter-spacing: -0.08em;
+	line-height: 0.98;
+	margin: 18px 0 22px;
+	text-wrap: balance;
+}
+.forge-loop-copy p {
+	color: var(--muted-strong);
+	font-size: 17px;
+	line-height: 1.55;
+	max-width: 420px;
+}
+.forge-loop-copy p + p {
+	margin-top: 18px;
+}
+.forge-loop-visual {
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: color-mix(in srgb, var(--deep) 55%, transparent);
+	padding: clamp(12px, 3vw, 32px);
+}
+.forge-loop-svg {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+.forge-loop-path {
+	fill: none;
+	stroke: var(--ink);
+	stroke-linecap: round;
+	stroke-width: 2.5;
+}
+.forge-loop-path-loop {
+	stroke-dasharray: 7 9;
+	animation: forge-loop-flow 1.6s linear infinite;
+}
+.forge-loop-path-exit {
+	stroke: var(--coral);
+}
+@keyframes forge-loop-flow {
+	to {
+		stroke-dashoffset: -16;
+	}
+}
+.forge-loop-arrowhead {
+	fill: var(--ink);
+}
+.forge-loop-arrowhead-coral {
+	fill: var(--coral);
+}
+.forge-loop-node text {
+	fill: var(--ink);
+	font-family: var(--display);
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+}
+.forge-loop-node rect {
+	fill: var(--paper);
+	stroke-width: 2;
+}
+.forge-loop-node-build rect {
+	stroke: var(--acid);
+}
+.forge-loop-node-learn rect {
+	stroke: var(--ink);
+}
+.forge-loop-node-idea circle {
+	fill: none;
+	stroke: var(--acid);
+	stroke-width: 2.5;
+}
+.forge-loop-node-succeed circle {
+	fill: var(--coral);
+	stroke: var(--coral);
+	stroke-width: 2.5;
+}
+.forge-loop-node-succeed text {
+	fill: var(--coral);
+}
+.forge-loop-caption {
+	fill: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 17px;
+	letter-spacing: 0.04em;
+}
+@media (max-width: 860px) {
+	.forge-loop {
+		grid-template-columns: 1fr;
+		padding: 70px 0;
+		row-gap: 36px;
+	}
+	.forge-loop-copy p {
+		max-width: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.forge-loop-path-loop {
+		animation: none;
+	}
+}
