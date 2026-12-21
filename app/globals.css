@@ -80,16 +80,48 @@ a {
 	}
 }
 .section-wrap {
+	/* Highlight box hugs the section content: each section sets how
+	   far inside its own padding the box sits, so the frame lines up
+	   with the content edges instead of floating 24px outside the
+	   section on every side. Full-bleed bands frame inside instead. */
+	--hl-top: 24px;
+	--hl-bottom: 24px;
+	--hl-side: -24px;
 	position: relative;
 }
-.section-wrap.is-highlighted::before {
+.section-wrap.is-highlighted::before,
+.forge-loop.is-highlighted::after {
 	animation: section-highlight-flash 1600ms ease-out;
 	border-radius: 12px;
 	content: "";
-	inset: -24px;
+	inset: var(--hl-top, 20px) var(--hl-side, 20px) var(--hl-bottom, 20px);
 	pointer-events: none;
 	position: absolute;
 	z-index: -1;
+}
+/* Forge Loop's ::before is the circuit grid, so its highlight is
+   ::after, framed inside the band above the background layers. */
+.forge-loop.is-highlighted::after {
+	z-index: 0;
+}
+.hero {
+	--hl-top: 36px;
+	--hl-bottom: 28px;
+}
+.about.meet-jp,
+.products {
+	--hl-top: 62px;
+	--hl-bottom: 62px;
+}
+.newsletter {
+	--hl-top: 60px;
+	--hl-bottom: 28px;
+}
+.idea,
+.forge-loop {
+	--hl-top: 20px;
+	--hl-bottom: 20px;
+	--hl-side: 20px;
 }
 @keyframes section-highlight-flash {
 	0% {
@@ -1672,7 +1704,29 @@ h2 em {
 }
 @media (max-width: 760px) {
 	.section-wrap {
+		--hl-side: -12px;
 		width: min(100% - 36px, 600px);
+	}
+	.hero {
+		--hl-top: 12px;
+		--hl-bottom: 16px;
+	}
+	.about.meet-jp {
+		--hl-top: 44px;
+		--hl-bottom: 44px;
+	}
+	.products {
+		--hl-top: 36px;
+		--hl-bottom: 48px;
+	}
+	.newsletter {
+		--hl-top: 36px;
+		--hl-bottom: 36px;
+	}
+	.idea {
+		--hl-top: 14px;
+		--hl-bottom: 14px;
+		--hl-side: 14px;
 	}
 	.site-nav {
 		flex-wrap: wrap;
@@ -2494,7 +2548,8 @@ h2 em {
 }
 
 /* Section highlight flash follows the same language */
-.section-wrap.is-highlighted::before {
+.section-wrap.is-highlighted::before,
+.forge-loop.is-highlighted::after {
 	border-radius: var(--radius-m);
 	corner-shape: squircle;
 }
@@ -2594,4 +2649,278 @@ h2 em {
 }
 .product-body .field-note-figure + p {
 	margin-top: 20px;
+}
+
+/* ---- The Forge Loop ----
+   A full-bleed deep band, like the open-brief section: the loop is
+   the dominant visual, not a card. Circuit grid + heat glow behind
+   one big circle; acid/coral on deep green in both themes. */
+#forge-loop {
+	scroll-margin-top: calc(var(--anchor-section-top-offset) - 110px);
+}
+.forge-loop {
+	background:
+		radial-gradient(720px 460px at 50% 62%, color-mix(in srgb, var(--coral) 13%, transparent), transparent 70%),
+		radial-gradient(560px 380px at 82% 8%, color-mix(in srgb, var(--acid) 8%, transparent), transparent 70%),
+		var(--deep);
+	color: var(--on-dark);
+	overflow: hidden;
+	padding: 76px max(calc((100% - 1200px) / 2), 36px) 64px;
+	position: relative;
+	width: 100%;
+}
+.forge-loop::before {
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--line) 34%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--line) 34%, transparent) 1px, transparent 1px);
+	background-size: calc(100% / 12) 72px;
+	content: "";
+	inset: 0;
+	mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, black 30%, transparent 78%);
+	-webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 55%, black 30%, transparent 78%);
+	pointer-events: none;
+	position: absolute;
+}
+.forge-loop-head {
+	align-items: end;
+	display: grid;
+	gap: 8%;
+	grid-template-columns: 1.2fr 0.8fr;
+	position: relative;
+	z-index: 1;
+}
+.forge-loop .section-label {
+	color: var(--muted-strong);
+}
+.forge-loop-copy h2 {
+	font-size: clamp(44px, 5vw, 72px);
+	letter-spacing: -0.1em;
+	line-height: 0.95;
+	margin: 22px 0 0;
+	text-wrap: balance;
+}
+.forge-loop-copy h2 em {
+	color: var(--coral);
+	font-family: Georgia, serif;
+	font-weight: 400;
+}
+.forge-loop-lede {
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.55;
+	max-width: 440px;
+}
+.forge-loop-lede p + p {
+	margin-top: 18px;
+}
+.forge-loop-lede strong {
+	color: var(--on-dark);
+	font-weight: 600;
+}
+.forge-loop-visual {
+	margin: 16px auto 0;
+	max-width: 860px;
+	position: relative;
+	z-index: 1;
+}
+.forge-loop-svg {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+.forge-loop-heat {
+	animation: forge-loop-breathe 5s ease-in-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.forge-loop-heat-core {
+	stop-color: var(--coral);
+	stop-opacity: 0.34;
+}
+.forge-loop-heat-mid {
+	stop-color: var(--coral);
+	stop-opacity: 0.13;
+}
+.forge-loop-heat-edge {
+	stop-color: var(--coral);
+	stop-opacity: 0;
+}
+@keyframes forge-loop-breathe {
+	0%,
+	100% {
+		opacity: 0.75;
+		transform: scale(0.97);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.03);
+	}
+}
+.forge-loop-path {
+	fill: none;
+	stroke: var(--on-dark);
+	stroke-linecap: round;
+	stroke-width: 3;
+}
+.forge-loop-path-loop {
+	stroke-dasharray: 8 10;
+	animation: forge-loop-flow 1.4s linear infinite;
+}
+.forge-loop-path-enter {
+	stroke: var(--acid);
+}
+.forge-loop-path-exit {
+	stroke: var(--coral);
+}
+@keyframes forge-loop-flow {
+	to {
+		stroke-dashoffset: -18;
+	}
+}
+.forge-loop-arrowhead {
+	fill: var(--on-dark);
+}
+.forge-loop-arrowhead-coral {
+	fill: var(--coral);
+}
+.forge-loop-ember {
+	fill: var(--coral);
+	filter: drop-shadow(0 0 10px color-mix(in srgb, var(--coral) 85%, transparent));
+}
+.forge-loop-spark {
+	fill: var(--acid);
+	opacity: 0;
+	transform-box: fill-box;
+}
+.forge-loop-spark-a {
+	animation: forge-loop-spark 3.2s ease-out infinite;
+}
+.forge-loop-spark-b {
+	animation: forge-loop-spark 4.1s ease-out 0.7s infinite;
+	fill: var(--coral);
+}
+.forge-loop-spark-c {
+	animation: forge-loop-spark 3.6s ease-out 1.3s infinite;
+}
+.forge-loop-spark-d {
+	animation: forge-loop-spark 2.8s ease-out 1.9s infinite;
+	fill: var(--coral);
+}
+.forge-loop-spark-e {
+	animation: forge-loop-spark 4.4s ease-out 0.4s infinite;
+}
+@keyframes forge-loop-spark {
+	0% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+	18% {
+		opacity: 0.95;
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-72px);
+	}
+}
+.forge-loop-node text {
+	fill: var(--on-dark);
+	font-family: var(--display);
+	font-size: 40px;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}
+.forge-loop-node rect {
+	fill: var(--deep);
+	stroke-width: 2.5;
+}
+.forge-loop-node-build rect {
+	stroke: var(--acid);
+	filter: drop-shadow(0 0 14px color-mix(in srgb, var(--acid) 35%, transparent));
+}
+.forge-loop-node-learn rect {
+	stroke: var(--on-dark);
+}
+.forge-loop-node-ring {
+	fill: none;
+	stroke-width: 2.5;
+}
+.forge-loop-node-idea .forge-loop-node-ring {
+	stroke: var(--acid);
+}
+.forge-loop-node-idea .forge-loop-node-dot {
+	fill: var(--acid);
+}
+.forge-loop-node-idea text {
+	fill: var(--acid);
+}
+.forge-loop-node-succeed .forge-loop-node-ring {
+	stroke: var(--coral);
+	filter: drop-shadow(0 0 14px color-mix(in srgb, var(--coral) 45%, transparent));
+}
+.forge-loop-node-succeed .forge-loop-node-dot {
+	fill: var(--coral);
+}
+.forge-loop-node-succeed text {
+	fill: var(--coral);
+}
+.forge-loop-path-deferred {
+	stroke: var(--muted-strong);
+	stroke-dasharray: 2 9;
+}
+.forge-loop-node-deferred .forge-loop-node-ring {
+	stroke: var(--muted-strong);
+	stroke-dasharray: 4 5;
+}
+.forge-loop-node-deferred .forge-loop-node-dot {
+	fill: none;
+	stroke: var(--muted-strong);
+	stroke-width: 2.5;
+}
+.forge-loop-node-deferred text {
+	fill: var(--muted-strong);
+}
+.forge-loop-node .forge-loop-node-sub {
+	fill: var(--muted-faint);
+	font-family: var(--mono);
+	font-size: 17px;
+	font-weight: 400;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+.forge-loop-caption {
+	fill: var(--muted-strong);
+	font-family: var(--mono);
+	font-size: 21px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.forge-loop-caption-strong {
+	fill: var(--on-dark);
+	font-size: 27px;
+}
+@media (max-width: 860px) {
+	.forge-loop {
+		--hl-top: 14px;
+		--hl-bottom: 14px;
+		--hl-side: 14px;
+		padding: 56px 24px 48px;
+	}
+	.forge-loop-head {
+		grid-template-columns: 1fr;
+		row-gap: 28px;
+	}
+	.forge-loop-visual {
+		margin-top: 8px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.forge-loop-path-loop,
+	.forge-loop-heat,
+	.forge-loop-spark {
+		animation: none;
+	}
+	.forge-loop-ember,
+	.forge-loop-sparks {
+		display: none;
+	}
 }
