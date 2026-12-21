@@ -34,6 +34,17 @@ export function ForgeLoop() {
 					<path d="M 0 0 L 10 5 L 0 10 z" className="forge-loop-arrowhead" />
 				</marker>
 				<marker
+					id="forge-loop-arrow-acid"
+					viewBox="0 0 10 10"
+					refX="8"
+					refY="5"
+					markerWidth="6"
+					markerHeight="6"
+					orient="auto-start-reverse"
+				>
+					<path d="M 0 0 L 10 5 L 0 10 z" className="forge-loop-arrowhead-acid" />
+				</marker>
+				<marker
 					id="forge-loop-arrow-coral"
 					viewBox="0 0 10 10"
 					refX="8"
@@ -75,18 +86,18 @@ export function ForgeLoop() {
 			<path
 				className="forge-loop-path forge-loop-path-enter"
 				d="M 162 320 L 372 320"
-				markerEnd="url(#forge-loop-arrow)"
+				markerEnd="url(#forge-loop-arrow-acid)"
 			/>
 
 			{/* The loop: two semicircular arcs of one circle.
 			    Right arc runs Build -> Learn, left arc Learn -> Build. */}
 			<path
-				className="forge-loop-path forge-loop-path-loop"
+				className="forge-loop-path forge-loop-path-loop forge-loop-arc-right"
 				d="M 600 110 A 210 210 0 0 1 600 530"
 				markerEnd="url(#forge-loop-arrow)"
 			/>
 			<path
-				className="forge-loop-path forge-loop-path-loop"
+				className="forge-loop-path forge-loop-path-loop forge-loop-arc-left"
 				d="M 600 530 A 210 210 0 0 1 600 110"
 				markerEnd="url(#forge-loop-arrow)"
 			/>
