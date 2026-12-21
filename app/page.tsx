@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { HeroBackground } from "./components/HeroBackground";
 import { ForgeHeroVisual } from "./components/ForgeHeroVisual";
 import { ProductsConceptVisual } from "./components/ProductsConceptVisual";
+import { ForgeLoop } from "./components/ForgeLoop";
 import { EASE, Reveal } from "./components/Reveal";
 import { StatusPill, KnowAndGoStatus } from "./components/StatusPill";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -16,7 +17,7 @@ import { fieldNotes } from "./field-notes/data";
 
 const MotionLink = motion.create(Link);
 
-const SECTION_IDS = ["top", "about", "meet-jp", "initiatives", "idea", "updates"];
+const SECTION_IDS = ["top", "about", "meet-jp", "initiatives", "forge-loop", "idea", "updates"];
 
 function logClientAction(
 	action: "page_view" | "section_view",
@@ -357,11 +358,33 @@ export default function Home() {
 				</Reveal>
 			</section>
 			<section
+				className={`forge-loop section-wrap${highlightedId === "forge-loop" ? " is-highlighted" : ""}`}
+				id="forge-loop"
+			>
+				<Reveal className="forge-loop-copy">
+					<div className="section-label">[ 03 / How we work ]</div>
+					<h2>The Forge Loop</h2>
+					<p>
+						Every project starts as an idea. Then it goes around the
+						loop: build something real, learn from what happens, and
+						build again — sharper each time around.
+					</p>
+					<p>
+						We stay in the loop until the work earns its way out:
+						useful, sturdy, and ready for the people it was made for.
+						That is how an idea becomes something that succeeds.
+					</p>
+				</Reveal>
+				<Reveal className="forge-loop-visual" delay={0.12}>
+					<ForgeLoop />
+				</Reveal>
+			</section>
+			<section
 				className={`idea section-wrap${highlightedId === "idea" ? " is-highlighted" : ""}`}
 				id="idea"
 			>
 				<Reveal className="idea-heading">
-					<div className="section-label">[ 03 / Open brief ]</div>
+					<div className="section-label">[ 04 / Open brief ]</div>
 					<h2>
 						What&apos;s your
 						<br />
@@ -425,7 +448,7 @@ export default function Home() {
 				id="updates"
 			>
 				<Reveal>
-					<div className="section-label">[ 04 / Field notes ]</div>
+					<div className="section-label">[ 05 / Field notes ]</div>
 					<h2>Field notes</h2>
 					<p>
 						Sign up for notes from our projects, new tools, and the ideas that
