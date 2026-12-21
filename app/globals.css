@@ -80,16 +80,48 @@ a {
 	}
 }
 .section-wrap {
+	/* Highlight box hugs the section content: each section sets how
+	   far inside its own padding the box sits, so the frame lines up
+	   with the content edges instead of floating 24px outside the
+	   section on every side. Full-bleed bands frame inside instead. */
+	--hl-top: 24px;
+	--hl-bottom: 24px;
+	--hl-side: -24px;
 	position: relative;
 }
-.section-wrap.is-highlighted::before {
+.section-wrap.is-highlighted::before,
+.forge-loop.is-highlighted::after {
 	animation: section-highlight-flash 1600ms ease-out;
 	border-radius: 12px;
 	content: "";
-	inset: -24px;
+	inset: var(--hl-top, 20px) var(--hl-side, 20px) var(--hl-bottom, 20px);
 	pointer-events: none;
 	position: absolute;
 	z-index: -1;
+}
+/* Forge Loop's ::before is the circuit grid, so its highlight is
+   ::after, framed inside the band above the background layers. */
+.forge-loop.is-highlighted::after {
+	z-index: 0;
+}
+.hero {
+	--hl-top: 36px;
+	--hl-bottom: 28px;
+}
+.about.meet-jp,
+.products {
+	--hl-top: 62px;
+	--hl-bottom: 62px;
+}
+.newsletter {
+	--hl-top: 60px;
+	--hl-bottom: 28px;
+}
+.idea,
+.forge-loop {
+	--hl-top: 20px;
+	--hl-bottom: 20px;
+	--hl-side: 20px;
 }
 @keyframes section-highlight-flash {
 	0% {
@@ -1672,7 +1704,29 @@ h2 em {
 }
 @media (max-width: 760px) {
 	.section-wrap {
+		--hl-side: -12px;
 		width: min(100% - 36px, 600px);
+	}
+	.hero {
+		--hl-top: 12px;
+		--hl-bottom: 16px;
+	}
+	.about.meet-jp {
+		--hl-top: 44px;
+		--hl-bottom: 44px;
+	}
+	.products {
+		--hl-top: 36px;
+		--hl-bottom: 48px;
+	}
+	.newsletter {
+		--hl-top: 36px;
+		--hl-bottom: 36px;
+	}
+	.idea {
+		--hl-top: 14px;
+		--hl-bottom: 14px;
+		--hl-side: 14px;
 	}
 	.site-nav {
 		flex-wrap: wrap;
@@ -2494,7 +2548,8 @@ h2 em {
 }
 
 /* Section highlight flash follows the same language */
-.section-wrap.is-highlighted::before {
+.section-wrap.is-highlighted::before,
+.forge-loop.is-highlighted::after {
 	border-radius: var(--radius-m);
 	corner-shape: squircle;
 }
@@ -2610,7 +2665,7 @@ h2 em {
 		var(--deep);
 	color: var(--on-dark);
 	overflow: hidden;
-	padding: 110px max(calc((100% - 1200px) / 2), 36px) 90px;
+	padding: 76px max(calc((100% - 1200px) / 2), 36px) 64px;
 	position: relative;
 	width: 100%;
 }
@@ -2632,12 +2687,13 @@ h2 em {
 	gap: 8%;
 	grid-template-columns: 1.2fr 0.8fr;
 	position: relative;
+	z-index: 1;
 }
 .forge-loop .section-label {
 	color: var(--muted-strong);
 }
 .forge-loop-copy h2 {
-	font-size: clamp(56px, 7vw, 104px);
+	font-size: clamp(44px, 5vw, 72px);
 	letter-spacing: -0.1em;
 	line-height: 0.95;
 	margin: 22px 0 0;
@@ -2650,7 +2706,7 @@ h2 em {
 }
 .forge-loop-lede {
 	color: var(--muted);
-	font-size: 17px;
+	font-size: 16px;
 	line-height: 1.55;
 	max-width: 440px;
 }
@@ -2662,8 +2718,10 @@ h2 em {
 	font-weight: 600;
 }
 .forge-loop-visual {
-	margin-top: 24px;
+	margin: 16px auto 0;
+	max-width: 860px;
 	position: relative;
+	z-index: 1;
 }
 .forge-loop-svg {
 	display: block;
@@ -2842,7 +2900,10 @@ h2 em {
 }
 @media (max-width: 860px) {
 	.forge-loop {
-		padding: 80px 24px 64px;
+		--hl-top: 14px;
+		--hl-bottom: 14px;
+		--hl-side: 14px;
+		padding: 56px 24px 48px;
 	}
 	.forge-loop-head {
 		grid-template-columns: 1fr;
