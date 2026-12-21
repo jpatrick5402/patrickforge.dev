@@ -2735,11 +2735,11 @@ h2 em {
 }
 .forge-loop-heat-core {
 	stop-color: var(--coral);
-	stop-opacity: 0.34;
+	stop-opacity: 0.5;
 }
 .forge-loop-heat-mid {
 	stop-color: var(--coral);
-	stop-opacity: 0.13;
+	stop-opacity: 0.22;
 }
 .forge-loop-heat-edge {
 	stop-color: var(--coral);
@@ -2792,6 +2792,7 @@ h2 em {
 }
 .forge-loop-spark {
 	fill: var(--acid);
+	filter: drop-shadow(0 0 6px color-mix(in srgb, var(--acid) 90%, transparent));
 	opacity: 0;
 	transform-box: fill-box;
 }
@@ -2812,17 +2813,31 @@ h2 em {
 .forge-loop-spark-e {
 	animation: forge-loop-spark 4.4s ease-out 0.4s infinite;
 }
+.forge-loop-spark-f {
+	animation: forge-loop-spark 3.8s ease-out 1.6s infinite;
+	fill: var(--coral);
+}
+.forge-loop-spark-g {
+	animation: forge-loop-spark 3.4s ease-out 0.2s infinite;
+}
+.forge-loop-spark-h {
+	animation: forge-loop-spark 2.9s ease-out 2.1s infinite;
+	fill: var(--coral);
+}
+.forge-loop-spark-i {
+	animation: forge-loop-spark 4.7s ease-out 1.1s infinite;
+}
 @keyframes forge-loop-spark {
 	0% {
 		opacity: 0;
 		transform: translateY(0);
 	}
 	18% {
-		opacity: 0.95;
+		opacity: 1;
 	}
 	100% {
 		opacity: 0;
-		transform: translateY(-72px);
+		transform: translateY(-104px);
 	}
 }
 .forge-loop-node text {
@@ -2900,14 +2915,56 @@ h2 em {
 @keyframes forge-loop-node-glow {
 	0%,
 	100% {
-		filter: drop-shadow(0 0 16px var(--node-glow));
-		transform: scale(1.045);
+		filter:
+			drop-shadow(0 0 26px var(--node-glow))
+			drop-shadow(0 18px 30px var(--node-glow));
+		transform: scale(1.06);
 	}
-	14%,
-	86% {
-		filter: drop-shadow(0 0 0 transparent);
+	8%,
+	92% {
+		filter:
+			drop-shadow(0 0 0 transparent)
+			drop-shadow(0 0 0 transparent);
 		transform: scale(1);
 	}
+}
+@keyframes forge-loop-underglow {
+	0%,
+	100% {
+		opacity: 0.85;
+		transform: scale(1.18);
+	}
+	8%,
+	92% {
+		opacity: 0;
+		transform: scale(0.82);
+	}
+}
+.forge-loop-underglow {
+	animation: forge-loop-underglow 7s ease-in-out infinite;
+	filter: blur(16px);
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.forge-loop-underglow-build,
+.forge-loop-underglow-idea {
+	fill: var(--acid);
+}
+.forge-loop-underglow-succeed {
+	fill: var(--coral);
+	animation-delay: -0.875s;
+}
+.forge-loop-underglow-deferred {
+	fill: var(--muted-strong);
+	animation-delay: -2.625s;
+}
+.forge-loop-underglow-learn {
+	fill: var(--on-dark);
+	animation-delay: -3.5s;
+}
+.forge-loop-underglow-idea {
+	animation-delay: -5.25s;
 }
 .forge-loop-node {
 	animation: forge-loop-node-glow 7s ease-in-out infinite;
@@ -2981,7 +3038,8 @@ h2 em {
 	.forge-loop-path-loop,
 	.forge-loop-heat,
 	.forge-loop-spark,
-	.forge-loop-node {
+	.forge-loop-node,
+	.forge-loop-underglow {
 		animation: none;
 	}
 	.forge-loop-ember,
