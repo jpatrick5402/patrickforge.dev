@@ -2783,6 +2783,9 @@ h2 em {
 .forge-loop-arrowhead-coral {
 	fill: var(--coral);
 }
+.forge-loop-arrowhead-acid {
+	fill: var(--acid);
+}
 .forge-loop-ember {
 	fill: var(--coral);
 	filter: drop-shadow(0 0 10px color-mix(in srgb, var(--coral) 85%, transparent));
@@ -2894,6 +2897,67 @@ h2 em {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
+@keyframes forge-loop-node-glow {
+	0%,
+	100% {
+		filter: drop-shadow(0 0 16px var(--node-glow));
+		transform: scale(1.045);
+	}
+	14%,
+	86% {
+		filter: drop-shadow(0 0 0 transparent);
+		transform: scale(1);
+	}
+}
+.forge-loop-node {
+	animation: forge-loop-node-glow 7s ease-in-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.forge-loop-node-build {
+	--node-glow: color-mix(in srgb, var(--acid) 75%, transparent);
+}
+.forge-loop-node-succeed {
+	--node-glow: color-mix(in srgb, var(--coral) 80%, transparent);
+	animation-delay: -0.875s;
+}
+.forge-loop-node-deferred {
+	--node-glow: color-mix(in srgb, var(--muted-strong) 85%, transparent);
+	animation-delay: -2.625s;
+}
+.forge-loop-node-learn {
+	--node-glow: color-mix(in srgb, var(--on-dark) 65%, transparent);
+	animation-delay: -3.5s;
+}
+.forge-loop-node-idea {
+	--node-glow: color-mix(in srgb, var(--acid) 75%, transparent);
+	animation-delay: -5.25s;
+}
+/* Each arc lights while the ember travels it: right arc for the
+   first half of the lap, left arc for the second. */
+@keyframes forge-loop-arc-glow {
+	0%,
+	42% {
+		stroke: var(--acid);
+	}
+	58%,
+	92% {
+		stroke: var(--on-dark);
+	}
+	100% {
+		stroke: var(--acid);
+	}
+}
+.forge-loop-arc-right {
+	animation:
+		forge-loop-flow 1.4s linear infinite,
+		forge-loop-arc-glow 7s ease-in-out infinite;
+}
+.forge-loop-arc-left {
+	animation:
+		forge-loop-flow 1.4s linear infinite,
+		forge-loop-arc-glow 7s ease-in-out -3.5s infinite;
+}
 .forge-loop-caption-strong {
 	fill: var(--on-dark);
 	font-size: 27px;
@@ -2916,7 +2980,8 @@ h2 em {
 @media (prefers-reduced-motion: reduce) {
 	.forge-loop-path-loop,
 	.forge-loop-heat,
-	.forge-loop-spark {
+	.forge-loop-spark,
+	.forge-loop-node {
 		animation: none;
 	}
 	.forge-loop-ember,
