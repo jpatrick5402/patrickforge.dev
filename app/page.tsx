@@ -372,7 +372,8 @@ export default function Home() {
 					<p>
 						We stay in the loop until the work earns its way out:
 						useful, sturdy, and ready for the people it was made for.
-						That is how an idea becomes something that succeeds.
+						And if an idea is deferred instead, nothing is wasted —
+						the knowledge is banked for whatever comes next.
 					</p>
 				</Reveal>
 				<Reveal className="forge-loop-visual" delay={0.12}>
