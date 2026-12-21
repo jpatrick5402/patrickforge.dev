@@ -67,14 +67,19 @@ export function ForgeLoop() {
 
 			{/* Sparks rising off the loop */}
 			<g className="forge-loop-sparks" aria-hidden="true">
-				<circle className="forge-loop-spark forge-loop-spark-a" cx="512" cy="196" r="3.5" />
-				<circle className="forge-loop-spark forge-loop-spark-b" cx="600" cy="158" r="2.5" />
-				<circle className="forge-loop-spark forge-loop-spark-c" cx="692" cy="202" r="3" />
-				<circle className="forge-loop-spark forge-loop-spark-d" cx="556" cy="140" r="2" />
-				<circle className="forge-loop-spark forge-loop-spark-e" cx="652" cy="132" r="2" />
+				<circle className="forge-loop-spark forge-loop-spark-a" cx="512" cy="196" r="5" />
+				<circle className="forge-loop-spark forge-loop-spark-b" cx="600" cy="158" r="4" />
+				<circle className="forge-loop-spark forge-loop-spark-c" cx="692" cy="202" r="4.5" />
+				<circle className="forge-loop-spark forge-loop-spark-d" cx="556" cy="140" r="3.5" />
+				<circle className="forge-loop-spark forge-loop-spark-e" cx="652" cy="132" r="3.5" />
+				<circle className="forge-loop-spark forge-loop-spark-f" cx="468" cy="252" r="3" />
+				<circle className="forge-loop-spark forge-loop-spark-g" cx="736" cy="268" r="3.5" />
+				<circle className="forge-loop-spark forge-loop-spark-h" cx="572" cy="236" r="2.5" />
+				<circle className="forge-loop-spark forge-loop-spark-i" cx="636" cy="210" r="3" />
 			</g>
 
 			{/* Idea, entering straight from the left */}
+			<ellipse className="forge-loop-underglow forge-loop-underglow-idea" cx="120" cy="356" rx="64" ry="18" />
 			<g className="forge-loop-node forge-loop-node-idea">
 				<circle className="forge-loop-node-ring" cx="120" cy="320" r="26" />
 				<circle className="forge-loop-node-dot" cx="120" cy="320" r="7" />
@@ -111,10 +116,12 @@ export function ForgeLoop() {
 				/>
 			</circle>
 
+			<ellipse className="forge-loop-underglow forge-loop-underglow-build" cx="600" cy="152" rx="128" ry="26" />
 			<g className="forge-loop-node forge-loop-node-build">
 				<rect x="508" y="76" width="184" height="68" rx="34" />
 				<text x="600" y="122" textAnchor="middle">Build</text>
 			</g>
+			<ellipse className="forge-loop-underglow forge-loop-underglow-learn" cx="600" cy="572" rx="128" ry="26" />
 			<g className="forge-loop-node forge-loop-node-learn">
 				<rect x="508" y="496" width="184" height="68" rx="34" />
 				<text x="600" y="542" textAnchor="middle">Learn</text>
@@ -133,6 +140,7 @@ export function ForgeLoop() {
 				d="M 748 172 L 1036 150"
 				markerEnd="url(#forge-loop-arrow-coral)"
 			/>
+			<ellipse className="forge-loop-underglow forge-loop-underglow-succeed" cx="1080" cy="184" rx="64" ry="18" />
 			<g className="forge-loop-node forge-loop-node-succeed">
 				<circle className="forge-loop-node-ring" cx="1080" cy="148" r="26" />
 				<circle className="forge-loop-node-dot" cx="1080" cy="148" r="8" />
@@ -147,6 +155,7 @@ export function ForgeLoop() {
 				d="M 748 468 L 1036 490"
 				markerEnd="url(#forge-loop-arrow)"
 			/>
+			<ellipse className="forge-loop-underglow forge-loop-underglow-deferred" cx="1080" cy="528" rx="64" ry="18" />
 			<g className="forge-loop-node forge-loop-node-deferred">
 				<circle className="forge-loop-node-ring" cx="1080" cy="492" r="26" />
 				<circle className="forge-loop-node-dot" cx="1080" cy="492" r="7" />
