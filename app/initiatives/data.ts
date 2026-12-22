@@ -10,6 +10,7 @@ export interface Initiative {
 	title: string;
 	summary: string;
 	liveUrl?: string;
+	icon?: string;
 	tags: string[];
 	status: InitiativeStatus;
 	body: string[];
@@ -48,6 +49,7 @@ export const initiatives: Initiative[] = [
 		slug: "ember",
 		number: "03",
 		title: "Ember",
+		icon: "/ember-icon.png",
 		summary:
 			"A personal AI assistant you actually own — a self-extending harness that runs the model you choose, remembers what matters, and keeps your credentials out of the model's reach.",
 		tags: ["AI harness", "Own your stack"],

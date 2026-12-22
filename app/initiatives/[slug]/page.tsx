@@ -73,6 +73,9 @@ export default async function InitiativePage({
 					<div className="section-label">
 						[ Initiative {initiative.number} ]
 					</div>
+					{initiative.icon && (
+						<Image src={initiative.icon} alt={`${initiative.title} app icon`} width={96} height={96} className="initiative-icon" priority />
+					)}
 					<h1>{initiative.title}</h1>
 					{initiative.slug === "knowandgo" ? (
 						<KnowAndGoStatus />
