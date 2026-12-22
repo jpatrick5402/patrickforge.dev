@@ -37,7 +37,7 @@ export function ForgeLoop() {
 		}));
 		const arcRight = svg.querySelector<SVGPathElement>(".forge-loop-arc-right");
 		const arcLeft = svg.querySelector<SVGPathElement>(".forge-loop-arc-left");
-		const LAP_MS = 7000;
+		const LAP_MS = 11000;
 		const CONTACT_DEG = 20;
 		let frame = 0;
 		const start = performance.now();
