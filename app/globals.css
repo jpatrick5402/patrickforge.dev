@@ -2912,40 +2912,33 @@ h2 em {
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-@keyframes forge-loop-node-glow {
-	0%,
-	100% {
-		filter:
-			drop-shadow(0 0 26px var(--node-glow))
-			drop-shadow(0 18px 30px var(--node-glow));
-		transform: scale(1.06);
-	}
-	8%,
-	92% {
-		filter:
-			drop-shadow(0 0 0 transparent)
-			drop-shadow(0 0 0 transparent);
-		transform: scale(1);
-	}
+/* Contact highlight is driven by the same clock as the ember
+   (see ForgeLoop.tsx): a piece glows only while the ember is
+   touching it. These rules just carry each piece's glow color. */
+.forge-loop-node {
+	transform-box: fill-box;
+	transform-origin: center;
+	will-change: filter, transform;
 }
-@keyframes forge-loop-underglow {
-	0%,
-	100% {
-		opacity: 0.85;
-		transform: scale(1.18);
-	}
-	8%,
-	92% {
-		opacity: 0;
-		transform: scale(0.82);
-	}
+.forge-loop-node-build,
+.forge-loop-node-idea {
+	--node-glow: color-mix(in srgb, var(--acid) 55%, transparent);
+}
+.forge-loop-node-succeed {
+	--node-glow: color-mix(in srgb, var(--coral) 60%, transparent);
+}
+.forge-loop-node-deferred {
+	--node-glow: color-mix(in srgb, var(--muted-strong) 65%, transparent);
+}
+.forge-loop-node-learn {
+	--node-glow: color-mix(in srgb, var(--on-dark) 50%, transparent);
 }
 .forge-loop-underglow {
-	animation: forge-loop-underglow 7s ease-in-out infinite;
 	filter: blur(16px);
 	opacity: 0;
 	transform-box: fill-box;
 	transform-origin: center;
+	will-change: opacity, transform;
 }
 .forge-loop-underglow-build,
 .forge-loop-underglow-idea {
@@ -2953,67 +2946,12 @@ h2 em {
 }
 .forge-loop-underglow-succeed {
 	fill: var(--coral);
-	animation-delay: -0.875s;
 }
 .forge-loop-underglow-deferred {
 	fill: var(--muted-strong);
-	animation-delay: -2.625s;
 }
 .forge-loop-underglow-learn {
 	fill: var(--on-dark);
-	animation-delay: -3.5s;
-}
-.forge-loop-underglow-idea {
-	animation-delay: -5.25s;
-}
-.forge-loop-node {
-	animation: forge-loop-node-glow 7s ease-in-out infinite;
-	transform-box: fill-box;
-	transform-origin: center;
-}
-.forge-loop-node-build {
-	--node-glow: color-mix(in srgb, var(--acid) 75%, transparent);
-}
-.forge-loop-node-succeed {
-	--node-glow: color-mix(in srgb, var(--coral) 80%, transparent);
-	animation-delay: -0.875s;
-}
-.forge-loop-node-deferred {
-	--node-glow: color-mix(in srgb, var(--muted-strong) 85%, transparent);
-	animation-delay: -2.625s;
-}
-.forge-loop-node-learn {
-	--node-glow: color-mix(in srgb, var(--on-dark) 65%, transparent);
-	animation-delay: -3.5s;
-}
-.forge-loop-node-idea {
-	--node-glow: color-mix(in srgb, var(--acid) 75%, transparent);
-	animation-delay: -5.25s;
-}
-/* Each arc lights while the ember travels it: right arc for the
-   first half of the lap, left arc for the second. */
-@keyframes forge-loop-arc-glow {
-	0%,
-	42% {
-		stroke: var(--acid);
-	}
-	58%,
-	92% {
-		stroke: var(--on-dark);
-	}
-	100% {
-		stroke: var(--acid);
-	}
-}
-.forge-loop-arc-right {
-	animation:
-		forge-loop-flow 1.4s linear infinite,
-		forge-loop-arc-glow 7s ease-in-out infinite;
-}
-.forge-loop-arc-left {
-	animation:
-		forge-loop-flow 1.4s linear infinite,
-		forge-loop-arc-glow 7s ease-in-out -3.5s infinite;
 }
 .forge-loop-caption-strong {
 	fill: var(--on-dark);
@@ -3037,9 +2975,7 @@ h2 em {
 @media (prefers-reduced-motion: reduce) {
 	.forge-loop-path-loop,
 	.forge-loop-heat,
-	.forge-loop-spark,
-	.forge-loop-node,
-	.forge-loop-underglow {
+	.forge-loop-spark {
 		animation: none;
 	}
 	.forge-loop-ember,
