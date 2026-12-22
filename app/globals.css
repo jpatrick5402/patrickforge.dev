@@ -2094,6 +2094,13 @@ h2 em {
 	font-size: 21px;
 	line-height: 0.7;
 }
+.initiative-icon {
+	border-radius: 22px;
+	display: block;
+	height: 96px;
+	margin-top: 42px;
+	width: 96px;
+}
 .product-hero h1 {
 	font-size: clamp(68px, 9vw, 130px);
 	margin: 42px 0 22px -7px;
